@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.text.Text;
 import net.minecraft.util.Util;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +17,7 @@ public final class HugoSaleClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("hugosale");
     public static ModConfig CONFIG;
     private static KeyBinding openMenuKey, startKey, stopKey;
+    private static final KeyBinding.Category CATEGORY = KeyBinding.Category.create(Identifier.of("hugosale", "general"));
     private static boolean running;
     private static long nextSendAt;
     private static int sentCount;
@@ -23,11 +25,11 @@ public final class HugoSaleClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         CONFIG = ModConfig.load();
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.hugosale.menu",
-                GLFW.GLFW_KEY_RIGHT_SHIFT, "category.hugosale"));
+                GLFW.GLFW_KEY_RIGHT_SHIFT, CATEGORY));
         startKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.hugosale.start",
-                GLFW.GLFW_KEY_F7, "category.hugosale"));
+                GLFW.GLFW_KEY_F7, CATEGORY));
         stopKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.hugosale.stop",
-                GLFW.GLFW_KEY_F8, "category.hugosale"));
+                GLFW.GLFW_KEY_F8, CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.wasPressed()) client.setScreen(new SaleScreen());
             while (startKey.wasPressed()) start(client);
