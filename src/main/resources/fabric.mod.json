@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "hugosale",
+  "version": "${version}",
+  "name": "Hugo Sale Macro",
+  "description": "A configurable client-side helper for the /ah sell command.",
+  "authors": ["Tasseee"],
+  "environment": "client",
+  "entrypoints": { "client": ["de.tasseee.hugosale.HugoSaleClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
